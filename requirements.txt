@@ -1,0 +1,7 @@
+# Windowsissa käytä environment.yml-tiedostoa: pip joutuisi kääntämään PyBulletin itse.
+pybullet
+numpy
+pydantic>=2
+openai
+matplotlib
+pillow

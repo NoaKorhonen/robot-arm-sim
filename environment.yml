@@ -1,0 +1,14 @@
+# Luo ympäristö: conda env create -f environment.yml
+# conda-forge, koska PyPI:ssä ei ole PyBulletille valmista Windows-pakettia.
+name: robottikasi
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pybullet=3.25
+  - numpy
+  - pydantic
+  - matplotlib-base
+  - pillow
+  - openai
+  - git

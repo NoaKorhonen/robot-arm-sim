@@ -1,0 +1,49 @@
+# Työpäiväkirja
+
+Päivien 1 ja 2 merkinnät on kirjoitettu jälkikäteen samana iltana, kun dokumentointi otettiin käyttöön. Kellonajat ovat tiedostojen aikaleimoista.
+
+## 2026-12-13 noin 22.03: Päivä 1, ympäristö ja ensimmäinen liike
+
+**Tehtiin:** Miniforge, PyBullet 3.25, Panda-robotti, yhteys LM Studioon.
+
+**Valinta:** conda-forge pipin sijaan, koska PyPI:n uusin valmis Windows-paketti PyBulletille oli Python 3.5:lle ja muuten olisi tarvittu C++-kääntäjä.
+
+**Epäonnistui:**
+- Mallin päättely käytti kaikki 2 500 tokenia (57 s) eikä vastausta tullut. Päättely kytkettiin pois.
+- Malli antoi pisteen robotin taakse, vaikka tekstissä luki "eteen". Suuntasanat sidottiin ohjeessa akseleihin: samat kuusi lausetta menivät 3/6 → 6/6.
+
+**Mitattiin:** työkalun virhe alle 0,03 mm kolmessa pisteessä, 388 mm liian kaukaisessa pisteessä. Muistinkäyttö noin 150 Mt.
+
+## 2026-12-13 noin 22.15: Päivä 2, kuution siirto
+
+**Tehtiin:** suora liike, tarttuminen rajoitteella, perusohjain ja lopputuloksen tarkistus.
+
+**Mitattiin:** 7/7 lopputulosta tunnistettiin. 17 cm este meni läpi, 17,5 cm törmäsi. Kuution pohja kulkee 17,5 cm korkeudella, joten raja on odotettu. Sama skenaario antoi kahdesti saman tuloksen.
+
+**Korjattiin myöhemmin (noin 22.20):** otteen piti pettää 20 N kohdalla, mutta 3 kg kuutio (noin 29 N) pysyi kyydissä. Syy oli sormien kitka, joka kantoi osan kuormasta. Sormien kosketus kytkettiin pois otteen ajaksi. Sen jälkeen 1,8 kg pysyi ja 1,9 kg putosi.
+
+## 2026-12-13 noin 22.43: Päivä 3, teksti skenaarioksi
+
+**Tehtiin:** skenaarion rakenne, validaattori, tulkinta tekstistä, `main.py`.
+
+**Menetelmä:** ohjetta hiottiin kehityslauseilla. Erillinen tarkistusjoukko ajettiin kerran, kun ohje oli lukittu.
+
+**Kokeiltiin (Qwen 9B, 12 kehityslausetta):**
+
+| Rakenne | Oikein | Huomio |
+|---|---|---|
+| Koordinaatit suoraan | 8/12 | kaikki 4 virhettä menivät läpi huomaamatta |
+| Lainaus + koordinaatit | 6/12 | lainaus oikein, etumerkki väärin |
+| Lainaus + valinnainen suuntasana | 3/12 | malli jätti suuntasanan tyhjäksi |
+| Neljä etäisyyttä, erillinen kenttä puuttuvalle paikalle | 8/12 | suhteelliset paikat ja koordinaatit väärin |
+| Neljä etäisyyttä, esimerkit | 8/12 | virheistä 1 meni läpi huomaamatta |
+| Sama, negatiiviset sallittu | 6/12 | sama suunta kahdesti, 3 läpi huomaamatta |
+| **Pakollinen suuntasana + etäisyys** | **9/12** | 1 läpi huomaamatta, valittiin tämä |
+
+Gemma 26B sai valitulla rakenteella 8/12, joten Qwen säilytettiin.
+
+**Tarkistusjoukko:** 7/10 oikein. Kaksi kolmesta virheestä päätyi hylkäykseen ja yksi meni läpi huomaamatta (sivusuunta jäi pois englanninkielisestä lauseesta).
+
+**Opittiin:** malli poimii sanat luotettavammin kuin laskee etumerkit. Laskeminen kuuluu koodille.
+
+**Seuraavaksi:** päivä 4, perusohjaimen onnistumiskartta. Toistoihin lisätään kuution paikkaan pieni satunnainen poikkeama, koska täysin samat ajot antavat aina saman tuloksen.
