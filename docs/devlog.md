@@ -73,3 +73,11 @@ Gemma 26B sai valitulla rakenteella 8/12, joten Qwen säilytettiin.
 **Tehtiin:** `raportti.py` laskee kaikki luvut CSV:istä, piirtää kartat ja listaa korjaamatta jääneet ruudut. Myös johtopäätös lasketaan luvuista.
 
 **Jatkoideoita:** kaatuva tai siirrettävä este ja työntöstrategia, useampi esteen korkeus, valintaohjeen kehitys erillisellä ruudukolla.
+
+## 2026-12-13 23.10: Päivä 7, demovideo ja julkaisu
+
+**Tehtiin:** `demo.py` tallentaa 31 sekunnin videon kahdesta tehtävästä. Kuvatekstit tulevat ajon tuloksista. Toisessa tehtävässä Qwenin ensimmäinen valinta (kierto) törmää ja vasta toinen (korkea ylitys) onnistuu.
+
+**Korjattiin:** ensimmäisestä versiosta puuttui kohteen merkintä ja robotin yläosa rajautui pois.
+
+**Tarkistettiin:** päivän 2 testit, validaattorin testit, pieni ruudukkoajo ja puuttuvan tiedon hylkäys menivät läpi lopullisella koodilla. Projekti on yksityisessä GitHub-repositoriossa.
