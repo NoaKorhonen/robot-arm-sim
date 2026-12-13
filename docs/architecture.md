@@ -1,4 +1,8 @@
-# Miten tämä toimii
+# Miten tämä toimii ja miksi
+
+Tämä sivu selittää ohjelman osat ja tärkeimmät valinnat. Tulokset ovat [README:ssä](../README.md).
+
+Perusajatus: kielimalli (LLM) hoitaa vain kielen ja valitsee valmiista vaihtoehdoista. Kaikki, minkä pitää olla varmasti oikein, on tavallista koodia.
 
 | Tiedosto | Tehtävä |
 |---|---|
@@ -56,6 +60,8 @@ Vain kohteen paikka vaihtelee, kaikki muu pysyy samana. Näin ruutujen erot joht
 **Miksi satunnainen poikkeama?** Simulaatio on toistettava, joten täysin samat toistot eivät kertoisi mitään uutta. Kuution todellinen paikka poikkeaa siksi enintään 5 mm ohjaimen tietämättä. Poikkeama riippuu vain ruudusta ja toistosta, joten eri strategiat saavat samat poikkeamat ja vertailu on reilu.
 
 ## 6. Strategiat ja niiden valinta
+
+Strategia tarkoittaa vaihtoehtoista reittiä, jota kokeillaan, kun perusohjain epäonnistuu.
 
 - **Korkea ylitys (`ylita`):** kuutio nostetaan niin, että sen alle jää 5 cm ilmaa esteen yläpuolella. Korkealla käsivarsi yltää lyhyemmälle.
 - **Kierto (`kierra`):** robotti kulkee matalalla esteen ja jalustan välistä ja jättää kädelle 10 cm tilaa. Ei auta, kun kohde on aivan esteen takana.
