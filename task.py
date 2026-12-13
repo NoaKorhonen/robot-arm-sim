@@ -40,10 +40,12 @@ def baseline(sim, s, cube):
     go(s.target_xy, CARRY_Z)      # tarttuja pois tieltä
 
 
-def run(sim, s, controller=baseline, max_time=30.0):
-    """Aja yksi skenaario ja palauta tulos."""
+def run(sim, s, controller=baseline, max_time=30.0, cube_offset=(0.0, 0.0)):
+    """Aja yksi skenaario ja palauta tulos.
+    cube_offset siirtää kuutiota ohjaimen tietämättä, kuten oikeassa solussa."""
     sim.reset()
-    cube = sim.add_box((*s.cube_xy, CUBE), [CUBE] * 3, s.cube_mass, [0.9, 0.2, 0.2, 1])
+    real_xy = (s.cube_xy[0] + cube_offset[0], s.cube_xy[1] + cube_offset[1])
+    cube = sim.add_box((*real_xy, CUBE), [CUBE] * 3, s.cube_mass, [0.9, 0.2, 0.2, 1])
     obstacle = None
     if s.obstacle:
         h = s.obstacle.height / 2

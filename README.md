@@ -4,7 +4,7 @@ Robottikäden testiskenaarioita tekstistä simulaatioon paikallisella kielimalli
 
 Kirjoitat tehtävän tavallisella kielellä. Paikallinen malli muuttaa sen skenaarioksi, koodi tarkistaa skenaarion ja Panda-robotti yrittää siirtää kuution PyBullet-simulaatiossa. Ohjelma kertoo, onnistuiko siirto, ja jos ei, niin miksi.
 
-**Tila:** päivät 1–3 / 7 valmiina. Onnistumiskartta, strategianvalinta ja automaattinen raportti puuttuvat vielä.
+**Tila:** päivät 1–4 / 7 valmiina. Strategianvalinta ja automaattinen raportti puuttuvat vielä.
 
 ![Panda siirtää kuutiota 10 cm esteen yli](docs/siirto.png)
 
@@ -41,7 +41,30 @@ python main.py "Kuutio on 50 cm edessä ja 20 cm vasemmalla, kohde 50 cm edessä
 
 `--gui` näyttää ajon ikkunassa puolella nopeudella, `--headless` ajaa ilman ikkunaa. Ilman LLM:ää skenaario annetaan tiedostosta: `--json skenaario.json`.
 
-## Mitatut tulokset
+Onnistumiskartta tehdään kahdella komennolla (aktivoi ympäristö ensin, muuten kartan piirto kaatuu Windowsissa puuttuvaan DLL-tiedostoon):
+
+```
+python grid.py
+python kartta.py results/perusohjain.csv docs/kartta_perusohjain.png "Perusohjain"
+```
+
+## Onnistumiskartta: perusohjain
+
+![Perusohjaimen onnistumiskartta](docs/kartta_perusohjain.png)
+
+Työalue ylhäältä katsottuna. Robotti vie kuution jokaiseen ruutuun kolme kertaa, ja kuution todellinen lähtöpaikka poikkeaa joka kerta enintään 5 mm suuntaansa.
+
+| Tulos | Siirtoja (252) | Osuus |
+|---|---|---|
+| Onnistui | 162 | 64 % |
+| Törmäys | 78 | 31 % |
+| Ei ulotu | 12 | 5 % |
+
+Validaattori hylkäsi lisäksi 16 ruutua, joita ei lasketa osuuksiin. Osuudet koskevat vain tätä asetelmaa: yksi lähtöpaikka ja yksi 25 cm korkea este.
+
+**Havainto:** törmäysruuduista 24/26:ssa esteeseen osui ensin robotin käsi eikä kuutio, ja kahdessa kyynärvarsi. Esteen kiertävän reitin on siis jätettävä tilaa kädelle, ei vain kuutiolle.
+
+## Muut mitatut tulokset
 
 Kaikki luvut on mitattu simulaatiossa tai tällä testijoukolla. Ne eivät kuvaa oikean robotin suorituskykyä.
 

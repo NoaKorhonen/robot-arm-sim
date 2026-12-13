@@ -46,4 +46,16 @@ Gemma 26B sai valitulla rakenteella 8/12, joten Qwen säilytettiin.
 
 **Opittiin:** malli poimii sanat luotettavammin kuin laskee etumerkit. Laskeminen kuuluu koodille.
 
-**Seuraavaksi:** päivä 4, perusohjaimen onnistumiskartta. Toistoihin lisätään kuution paikkaan pieni satunnainen poikkeama, koska täysin samat ajot antavat aina saman tuloksen.
+## 2026-12-13 22.57: Päivä 4, perusohjaimen onnistumiskartta
+
+**Tehtiin:** `grid.py` (10 × 10 kohdetta, 3 toistoa) ja `kartta.py`.
+
+**Mitattiin:** 252 siirtoa 138 sekunnissa. 162 onnistui, 78 törmäsi, 12 ei ulottunut. Validaattori hylkäsi 16 ruutua.
+
+**Epäonnistui:** kartan piirto kaatui DLL-virheeseen, kun ympäristöä ei ollut aktivoitu. Aktivoituna se toimii, ja tämä lisättiin README:hen.
+
+**Tarkistettiin:** ruutu (0,78; -0,25) törmäsi, vaikka kuution reitti kiertää esteen. Osumakohdat selvitettiin ajamalla jokainen törmäysruutu kerran ilman poikkeamaa: 24 ruudussa osui käsi, kahdessa kyynärvarsi, ei kertaakaan kuutio ensin. Kartta oli oikein.
+
+**Opittiin:** 5 mm poikkeama ei muuttanut yhdenkään ruudun tulosta. Tässä asetelmassa tuloksen ratkaisee reitti eikä kuution paikan pieni epätarkkuus.
+
+**Seuraavaksi:** päivä 5, vaihtoehtoinen strategia ja sen valinta LLM:llä.

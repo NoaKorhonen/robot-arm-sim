@@ -7,6 +7,8 @@
 | `scenario.py` | Skenaarion rakenne, fysikaaliset tarkistukset, tekstin tulkinta |
 | `task.py` | Perusohjain, kuution siirto ja lopputuloksen tarkistus |
 | `sim.py` | PyBullet: robotti, liikkeet, tarttuminen, ikkuna |
+| `grid.py` | Ruudukkoajo: sama tehtävä moneen kohteeseen, tulokset CSV:hen |
+| `kartta.py` | Piirtää onnistumiskartan CSV:stä |
 
 ## 1. Teksti skenaarioksi
 
@@ -42,6 +44,12 @@ Jokaisella simulaatioaskeleella tarkistetaan törmäys, otteen pettäminen ja ai
 | `ohi_kohteesta` | kuutio jäi yli 2 cm päähän kohteesta |
 
 Maailma rakennetaan alusta ennen jokaista ajoa, joten sama skenaario antaa saman tuloksen.
+
+## 5. Onnistumiskartta
+
+Vain kohteen paikka vaihtelee, kaikki muu pysyy samana. Näin ruutujen erot johtuvat kohteen paikasta.
+
+**Miksi satunnainen poikkeama?** Simulaatio on toistettava, joten täysin samat toistot eivät kertoisi mitään uutta. Kuution todellinen paikka poikkeaa siksi enintään 5 mm ohjaimen tietämättä. Poikkeama riippuu vain ruudusta ja toistosta, joten eri strategiat saavat samat poikkeamat ja vertailu on reilu.
 
 ## Roolit (osin tulossa)
 
