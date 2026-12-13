@@ -24,21 +24,27 @@ class Failure(Exception):
     """Keskeyttää siirron heti, kun jokin menee pieleen. Viesti on syy."""
 
 
-def baseline(sim, s, cube):
-    """Perusohjain: aina sama reitti, este jätetään kokonaan huomiotta."""
-    def go(xy, z):
-        if sim.move_line((*xy, z)) > REACH_TOL:
+def transfer(sim, s, cube, z, via=()):
+    """Siirrä kuutio: ylhäältä alas, ote, nosto korkeudelle z, välipisteet, lasku."""
+    def go(xy, height):
+        if sim.move_line((*xy, height)) > REACH_TOL:
             raise Failure("ei_ulotu")
 
-    go(s.cube_xy, CARRY_Z)        # kuution yläpuolelle
+    go(s.cube_xy, z)              # kuution yläpuolelle
     go(s.cube_xy, CUBE)           # alas
     sim.grab(cube, CUBE)
-    go(s.cube_xy, CARRY_Z)        # nosto
-    go(s.target_xy, CARRY_Z)      # suoraan kohteen yläpuolelle
+    go(s.cube_xy, z)              # nosto
+    for xy in via:
+        go(xy, z)
+    go(s.target_xy, z)            # kohteen yläpuolelle
     go(s.target_xy, CUBE + 0.002) # lasku, 2 mm ilmaa alle
     sim.release()
-    go(s.target_xy, CARRY_Z)      # tarttuja pois tieltä
+    go(s.target_xy, z)            # tarttuja pois tieltä
 
+
+def baseline(sim, s, cube):
+    """Perusohjain: aina sama reitti, este jätetään kokonaan huomiotta."""
+    transfer(sim, s, cube, CARRY_Z)
 
 def run(sim, s, controller=baseline, max_time=30.0, cube_offset=(0.0, 0.0)):
     """Aja yksi skenaario ja palauta tulos.

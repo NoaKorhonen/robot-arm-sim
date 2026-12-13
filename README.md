@@ -4,7 +4,9 @@ Robottikäden testiskenaarioita tekstistä simulaatioon paikallisella kielimalli
 
 Kirjoitat tehtävän tavallisella kielellä. Paikallinen malli muuttaa sen skenaarioksi, koodi tarkistaa skenaarion ja Panda-robotti yrittää siirtää kuution PyBullet-simulaatiossa. Ohjelma kertoo, onnistuiko siirto, ja jos ei, niin miksi.
 
-**Tila:** päivät 1–4 / 7 valmiina. Strategianvalinta ja automaattinen raportti puuttuvat vielä.
+**Päätulos (simulaatiossa, yksi asetelma):** perusohjain onnistui 162/252 siirrossa. Kaksi vaihtoehtoista strategiaa nosti luvun 213/252:een. Kielimallin tekemä strategian valinta ei kuitenkaan ollut parempi kuin yksinkertainen kiinteä järjestys.
+
+Demovideo: [docs/demo.mp4](docs/demo.mp4). Koko raportti: [docs/raportti.md](docs/raportti.md).
 
 ![Panda siirtää kuutiota 10 cm esteen yli](docs/siirto.png)
 
@@ -17,7 +19,10 @@ flowchart LR
     C --> D{Validaattori}
     D -- mahdoton --> E[Hylkäys ja syy]
     D -- kelpaa --> F[PyBullet: kuution siirto]
-    F --> G[Tulos: ok tai epäonnistumisen syy]
+    F --> G{Onnistuiko?}
+    G -- kyllä --> H[Raportti ja kartat]
+    G -- ei --> I[LLM valitsee valmiin strategian, enintään 3 yritystä]
+    I --> F
 ```
 
 LLM ei ohjaa nivelmoottoreita eikä päätä onnistumisesta. Tarkemmin: [docs/architecture.md](docs/architecture.md). Työpäiväkirja: [docs/devlog.md](docs/devlog.md).
@@ -41,28 +46,48 @@ python main.py "Kuutio on 50 cm edessä ja 20 cm vasemmalla, kohde 50 cm edessä
 
 `--gui` näyttää ajon ikkunassa puolella nopeudella, `--headless` ajaa ilman ikkunaa. Ilman LLM:ää skenaario annetaan tiedostosta: `--json skenaario.json`.
 
-Onnistumiskartta tehdään kahdella komennolla (aktivoi ympäristö ensin, muuten kartan piirto kaatuu Windowsissa puuttuvaan DLL-tiedostoon):
+`--retry` antaa kielimallin valita uuden strategian, jos perusohjain epäonnistuu.
+
+Tulokset ja raportti tehdään alusta näin (aktivoi ympäristö ensin, muuten karttojen piirto kaatuu Windowsissa puuttuvaan DLL-tiedostoon):
 
 ```
-python grid.py
-python kartta.py results/perusohjain.csv docs/kartta_perusohjain.png "Perusohjain"
+python grid.py              # perusohjain, 10 x 10 kohdetta, 3 toistoa
+python compare.py simuloi   # molemmat strategiat epäonnistuneissa
+python compare.py valitse   # LLM valitsee strategiat
+python raportti.py          # kartat ja docs/raportti.md
+python demo.py docs/demo.mp4
 ```
 
-## Onnistumiskartta: perusohjain
+## Onnistumiskartat
 
-![Perusohjaimen onnistumiskartta](docs/kartta_perusohjain.png)
+| Perusohjain | Perusohjain ja strategiat |
+|---|---|
+| ![Perusohjaimen kartta](docs/kartta_perusohjain.png) | ![Vertailukartta](docs/kartta_vertailu.png) |
 
 Työalue ylhäältä katsottuna. Robotti vie kuution jokaiseen ruutuun kolme kertaa, ja kuution todellinen lähtöpaikka poikkeaa joka kerta enintään 5 mm suuntaansa.
 
-| Tulos | Siirtoja (252) | Osuus |
+| Tulos | Perusohjain | Perusohjain ja strategiat |
 |---|---|---|
-| Onnistui | 162 | 64 % |
-| Törmäys | 78 | 31 % |
-| Ei ulotu | 12 | 5 % |
+| Onnistui | 162/252 (64 %) | 213/252 (85 %) |
+| Törmäys | 78/252 (31 %) | 27/252 (11 %) |
+| Ei ulotu | 12/252 (5 %) | 12/252 (5 %) |
 
 Validaattori hylkäsi lisäksi 16 ruutua, joita ei lasketa osuuksiin. Osuudet koskevat vain tätä asetelmaa: yksi lähtöpaikka ja yksi 25 cm korkea este.
 
 **Havainto:** törmäysruuduista 24/26:ssa esteeseen osui ensin robotin käsi eikä kuutio, ja kahdessa kyynärvarsi. Esteen kiertävän reitin on siis jätettävä tilaa kädelle, ei vain kuutiolle.
+
+## Oliko kielimallin valinnasta hyötyä?
+
+Ei tässä asetelmassa. Perusohjaimen 90 epäonnistumisesta korjautui:
+
+| Tapa valita strategia | Korjautui | Uusia yrityksiä |
+|---|---|---|
+| Qwen 9B, enintään 3 yritystä | 51/90 | 135 |
+| Kiinteä järjestys: kierto, sitten ylitys | 51/90 | 135 |
+
+Malli valitsi jokaisessa 30 ruudussa ensin kierron, joten se toimi täsmälleen kuin kiinteä sääntö. Parannus tuli valmiiksi kirjoitetuista strategioista, ei mallin päätöksistä. Parannettavaa on: täydellinen valitsija olisi tarvinnut 51 yritystä 135:n sijaan.
+
+Kielimallista oli hyötyä tekstin muuttamisessa skenaarioksi, mihin kiinteä sääntö ei pysty.
 
 ## Muut mitatut tulokset
 

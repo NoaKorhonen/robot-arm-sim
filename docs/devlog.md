@@ -58,4 +58,18 @@ Gemma 26B sai valitulla rakenteella 8/12, joten Qwen säilytettiin.
 
 **Opittiin:** 5 mm poikkeama ei muuttanut yhdenkään ruudun tulosta. Tässä asetelmassa tuloksen ratkaisee reitti eikä kuution paikan pieni epätarkkuus.
 
-**Seuraavaksi:** päivä 5, vaihtoehtoinen strategia ja sen valinta LLM:llä.
+## 2026-12-13 23.05: Päivä 5, strategiat ja niiden valinta
+
+**Tehtiin:** korkea ylitys, kierto ja Qwenin tekemä valinta, enintään 3 yritystä.
+
+**Mitattiin:** kumpikin strategia korjasi 45/90 epäonnistumista, yhdessä 51/90. Onnistumiset nousivat 162 → 213 / 252.
+
+**Ei toiminut toivotusti:** Qwen valitsi kaikissa 30 ruudussa ensin kierron. Se ei myöskään jättänyt yrittämättä silloin, kun kumpikaan strategia ei auttanut. Tulos ja yritysten määrä (135) olivat samat kuin kiinteällä järjestyksellä "kierto, sitten ylitys".
+
+**Opittiin:** ilman vertailua kiinteään sääntöön parannus olisi näyttänyt LLM:n ansiolta. Ohjetta ei hiottu tämän jälkeen, koska sama ruudukko on myös mittari ja hiominen olisi kaunistellut tulosta.
+
+## 2026-12-13 23.05: Päivä 6, automaattinen raportti
+
+**Tehtiin:** `raportti.py` laskee kaikki luvut CSV:istä, piirtää kartat ja listaa korjaamatta jääneet ruudut. Myös johtopäätös lasketaan luvuista.
+
+**Jatkoideoita:** kaatuva tai siirrettävä este ja työntöstrategia, useampi esteen korkeus, valintaohjeen kehitys erillisellä ruudukolla.

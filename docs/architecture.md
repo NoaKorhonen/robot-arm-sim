@@ -9,6 +9,10 @@
 | `sim.py` | PyBullet: robotti, liikkeet, tarttuminen, ikkuna |
 | `grid.py` | Ruudukkoajo: sama tehtävä moneen kohteeseen, tulokset CSV:hen |
 | `kartta.py` | Piirtää onnistumiskartan CSV:stä |
+| `strategies.py` | Kaksi vaihtoehtoista strategiaa ja valinta LLM:llä |
+| `compare.py` | LLM:n valinnan vertailu kiinteisiin sääntöihin |
+| `raportti.py` | Laskee luvut CSV:istä ja kirjoittaa raportin |
+| `demo.py` | Tallentaa demovideon todellisista ajoista |
 
 ## 1. Teksti skenaarioksi
 
@@ -51,11 +55,20 @@ Vain kohteen paikka vaihtelee, kaikki muu pysyy samana. Näin ruutujen erot joht
 
 **Miksi satunnainen poikkeama?** Simulaatio on toistettava, joten täysin samat toistot eivät kertoisi mitään uutta. Kuution todellinen paikka poikkeaa siksi enintään 5 mm ohjaimen tietämättä. Poikkeama riippuu vain ruudusta ja toistosta, joten eri strategiat saavat samat poikkeamat ja vertailu on reilu.
 
-## Roolit (osin tulossa)
+## 6. Strategiat ja niiden valinta
+
+- **Korkea ylitys (`ylita`):** kuutio nostetaan niin, että sen alle jää 5 cm ilmaa esteen yläpuolella. Korkealla käsivarsi yltää lyhyemmälle.
+- **Kierto (`kierra`):** robotti kulkee matalalla esteen ja jalustan välistä ja jättää kädelle 10 cm tilaa. Ei auta, kun kohde on aivan esteen takana.
+
+LLM saa kuution, kohteen ja esteen paikat, epäonnistumisen syyn ja jo kokeillut strategiat. Se palauttaa perustelun ja yhden nimen listasta: `ylita`, `kierra` tai `luovuta`. Liikkeet ovat valmista koodia, joten malli ei voi keksiä vaarallista liikettä.
+
+**Miksi vertailu kiinteään sääntöön?** Pelkkä "ennen ja jälkeen" antaisi LLM:lle kunnian, joka kuuluu strategioille. Siksi molemmat strategiat ajettiin kaikissa epäonnistumisissa, ja mallin valintoja verrattiin yksinkertaiseen järjestykseen. Koska simulaatio on toistettava, LLM:n valitseman strategian tulos luetaan tästä valmiista ajosta.
+
+## Roolit
 
 - **Generaattori (LLM):** teksti skenaarioksi. Valmis.
 - **Todentaja (koodi):** validaattori ja simulaatio. Valmis. Ei koskaan LLM.
-- **Strategianvalitsija (LLM):** valitsee epäonnistuneeseen tilanteeseen valmiiksi kirjoitetun strategian, enintään 3 yritystä. Päivä 5.
+- **Strategianvalitsija (LLM):** valitsee epäonnistuneeseen tilanteeseen valmiiksi kirjoitetun strategian, enintään 3 yritystä. Valmis.
 
 ## Paikallisuus
 

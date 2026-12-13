@@ -11,4 +11,5 @@ dependencies:
   - matplotlib-base
   - pillow
   - openai
+  - imageio-ffmpeg
   - git
